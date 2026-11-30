@@ -1,0 +1,47 @@
+/* Estilos extra: efecto "liquid glass" y marca de Café Aurora.
+   Para quedar solo con Bootstrap, elimina el <link> a este archivo en index.html.
+   Paleta: crema (texto), oro (títulos), salvia (detalles, complementario del café), café (fondo). */
+html[data-bs-theme=dark]{--crema:#fff4e6;--oro:#f2b66d;--salvia:#9fd3c1;--cafe:#2b1b14;
+  --bs-body-font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bs-body-color:var(--crema);--bs-body-bg:var(--cafe)}
+body{min-height:100vh}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1}
+body::before{inset:-5%;background:url(imagenes/fondo.jpg) center/cover;filter:blur(14px) saturate(1.1)}
+body::after{background:linear-gradient(180deg,rgba(29,18,12,.45),rgba(29,18,12,.8))}
+[id]{scroll-margin-top:6rem}
+h1,h2,h3,.navbar-brand{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.01em}
+h1,h2{color:var(--oro)}
+h3.card-title{color:var(--crema);font-size:1.5rem;font-weight:600}
+.eyebrow{color:var(--salvia);letter-spacing:.22em}
+.slogan{font:italic 500 1.75rem "Cormorant Garamond",Georgia,serif;color:var(--oro)}
+.lead{max-width:38rem;color:rgba(255,244,230,.88)}
+.card-text{color:rgba(255,244,230,.82)}
+.modal-body strong{color:var(--oro)}
+.precio{color:var(--salvia);font-weight:600}
+
+/* Liquid glass */
+.navbar,.card,.modal-content,.vidrio,header#inicio,footer{-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+.navbar,.card,.modal-content,.vidrio{background:linear-gradient(135deg,rgba(255,244,230,.2),rgba(255,244,230,.05));
+  border:1px solid rgba(255,244,230,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.3)}
+.card,.modal-content,.vidrio{--bs-card-border-radius:1.75rem;--bs-modal-border-radius:1.75rem;border-radius:1.75rem}
+.navbar{--bs-navbar-color:rgba(255,244,230,.8);--bs-navbar-hover-color:var(--oro);--bs-navbar-active-color:var(--oro);border-radius:2rem}
+.navbar.sticky-top{top:.75rem}
+.modal-content{background:linear-gradient(135deg,rgba(70,44,32,.78),rgba(43,27,20,.68));
+  --bs-modal-header-border-color:rgba(255,244,230,.18);--bs-modal-footer-border-color:rgba(255,244,230,.18)}
+.modal-backdrop{--bs-backdrop-bg:#1d120c;--bs-backdrop-opacity:.5;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+header#inicio,footer{border-block:1px solid rgba(255,244,230,.14)}
+footer{color:rgba(255,244,230,.8)}
+.card{transition:transform .4s ease}
+.card:hover{transform:translateY(-6px)}
+
+/* Botones y formulario */
+.btn{--bs-btn-border-radius:2rem;font-weight:500}
+.btn-warning{--bs-btn-color:#2b1b14;--bs-btn-bg:var(--oro);--bs-btn-border-color:var(--oro);--bs-btn-hover-color:#2b1b14;--bs-btn-hover-bg:#ffd08f;--bs-btn-hover-border-color:#ffd08f;--bs-btn-active-color:#2b1b14;--bs-btn-active-bg:#e5a65a;--bs-btn-active-border-color:#e5a65a}
+.btn-outline-light{--bs-btn-color:var(--crema);--bs-btn-border-color:rgba(255,244,230,.55);--bs-btn-hover-color:#2b1b14;--bs-btn-hover-bg:var(--crema);--bs-btn-active-color:#2b1b14;--bs-btn-active-bg:var(--crema)}
+.btn-secondary{--bs-btn-color:var(--crema);--bs-btn-bg:rgba(255,244,230,.14);--bs-btn-border-color:rgba(255,244,230,.3);--bs-btn-hover-color:var(--crema);--bs-btn-hover-bg:rgba(255,244,230,.24);--bs-btn-hover-border-color:rgba(255,244,230,.4)}
+.form-control,.form-select{background-color:rgba(255,244,230,.1);border-color:rgba(255,244,230,.3);color:var(--crema);border-radius:1rem}
+.form-control:focus,.form-select:focus{background-color:rgba(255,244,230,.16);border-color:var(--oro);box-shadow:0 0 0 .25rem rgba(242,182,109,.25);color:var(--crema)}
+.form-select option{background:#2b1b14}
+
+@supports not (backdrop-filter:blur(1px)){.navbar,.card,.modal-content,.vidrio{background:rgba(43,27,20,.9)}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}

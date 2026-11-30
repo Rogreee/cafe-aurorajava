@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b1b14">
+  <title>Café Aurora | Café de especialidad y panadería artesanal</title>
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tipografías de la marca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Estilo extra (liquid glass y marca). Quita esta línea para volver a Bootstrap puro -->
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 1. NAVBAR: colapsa en menú hamburguesa, incluye selector de idioma y botón que abre un modal -->
+  <nav class="navbar navbar-expand-lg sticky-top mx-2 mx-md-4 mt-3 px-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold fs-4" href="#inicio">
+        <img src="imagenes/logo.jpg" width="44" height="44" class="rounded-circle" alt="">Café Aurora
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+              aria-expanded="false" aria-label="Abrir menú de navegación" data-ia="nav_x">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio" data-i="nav_1">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu" data-i="nav_2">Menú</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nosotros" data-i="nav_3">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto" data-i="nav_4">Contacto</a></li>
+        </ul>
+        <!-- Selector de idioma ES / EN -->
+        <div class="btn-group btn-group-sm me-lg-3 mb-2 mb-lg-0" role="group" aria-label="Idioma / Language">
+          <button type="button" class="btn btn-outline-light active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="btn btn-outline-light" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalReserva" data-i="reservar">Reservar mesa</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO: container-fluid = ancho completo con fondo de Bootstrap -->
+  <header id="inicio" class="container-fluid bg-dark bg-opacity-50 text-center py-5 mt-4">
+    <div class="py-4 py-md-5">
+      <img src="imagenes/logo.jpg" width="110" height="110" class="rounded-circle mb-3" alt="Logotipo de Café Aurora" data-ia="logo_a">
+      <p class="eyebrow text-uppercase small fw-semibold mb-2" data-i="hero_e">Café de especialidad · Panadería artesanal</p>
+      <h1 class="display-3 fw-semibold">Café Aurora</h1>
+      <p class="slogan mb-3" data-i="hero_s">Despierta con calma.</p>
+      <p class="lead mx-auto mb-4" data-i="hero_l">Café de especialidad y panadería artesanal para empezar bien el día.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button type="button" class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#modalReserva" data-i="hero_b">Reserva tu mesa</button>
+        <a href="#menu" class="btn btn-outline-light btn-lg" data-i="hero_m">Ver menú</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal: container estándar (centrado con márgenes laterales) -->
+  <main class="container">
+
+    <!-- 3. GRID: 1 columna en móvil, 2 en tablet (md) y 4 en escritorio (lg) -->
+    <section id="menu" class="my-5">
+      <h2 class="display-6 text-center" data-i="menu_t">Nuestro menú</h2>
+      <p class="text-center mb-4" data-i="menu_s">Hecho a mano, cada mañana.</p>
+      <div class="row g-4" id="contenedor-tarjetas">
+        <!-- Aquí JavaScript inserta las tarjetas (.map() + innerHTML) -->
+      </div>
+    </section>
+
+    <section id="nosotros" class="vidrio my-5 p-4 p-md-5 text-center">
+      <img src="imagenes/nosotros.jpg" class="img-fluid rounded-4 mb-4" alt="Mesa de madera de Café Aurora con capuchino, croissants y granos de café" data-ia="nos_a">
+      <h2 class="display-6 mb-3" data-i="nos_t">Sobre nosotros</h2>
+      <p class="lead mx-auto mb-0" data-i="nos_p">
+        Somos una cafetería familiar donde cada taza se prepara con calma. Trabajamos con productores locales
+        y horneamos todos los días para que encuentres algo recién hecho.
+      </p>
+    </section>
+
+  </main>
+
+  <footer id="contacto" class="bg-dark bg-opacity-50 text-center py-4 mt-5">
+    <div class="container">
+      <p class="mb-1"><span class="fw-semibold">Café Aurora</span> &middot; <span data-i="f_1">Lunes a sábado, 7:00 a. m. a 7:00 p. m.</span></p>
+      <p class="mb-0 small" data-i="f_2">Av. Principal, local 12 · Proyecto ficticio con fines educativos</p>
+    </div>
+  </footer>
+
+  <!-- 4. MODALES -->
+
+  <!-- Modal de acción/formulario (navbar y hero) -->
+  <div class="modal fade" id="modalReserva" tabindex="-1" aria-labelledby="tituloReserva" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-3" id="tituloReserva" data-i="res_t">Reservar mesa</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar" data-ia="cerrar_x"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formReserva" action="#">
+            <div class="mb-3">
+              <label for="nombre" class="form-label" data-i="res_n">Nombre completo</label>
+              <input type="text" class="form-control" id="nombre" required>
+            </div>
+            <div class="mb-3">
+              <label for="correo" class="form-label" data-i="res_c">Correo electrónico</label>
+              <input type="email" class="form-control" id="correo" required>
+            </div>
+            <div class="row">
+              <div class="col-7 mb-3">
+                <label for="fecha" class="form-label" data-i="res_f">Fecha</label>
+                <input type="date" class="form-control" id="fecha" required>
+              </div>
+              <div class="col-5 mb-3">
+                <label for="personas" class="form-label" data-i="res_p">Personas</label>
+                <select class="form-select" id="personas">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option data-i="res_5">5 o más</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i="cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-warning" form="formReserva" data-i="confirmar">Confirmar reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modales de detalles: JavaScript los genera aquí (uno por producto) -->
+  <div id="contenedor-modales"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JSON + .map() + DOM + selector de idioma -->
+  <script>
+    // ============================================================
+    // 1. DATOS: arreglo JSON con los productos del menú de Café Aurora.
+    //    Cada registro tiene: titulo, descripcion, detalle, url (imagen) y precio.
+    //    El objeto "en" guarda los mismos textos en inglés.
+    // ============================================================
+    const productos = [
+      {
+        "titulo": "Espresso clásico",
+        "descripcion": "Intenso y aromático, preparado con granos de altura tostados cada semana.",
+        "detalle": "Dos tragos de café puro, con cuerpo intenso y crema espesa. Ideal para quienes buscan el sabor auténtico del grano.",
+        "url": "imagenes/espresso.jpg",
+        "precio": 1.5,
+        "en": {
+          "titulo": "Classic espresso",
+          "descripcion": "Bold and aromatic, made with highland beans roasted every week.",
+          "detalle": "Two sips of pure coffee with a full body and thick crema. Ideal for those who want the true taste of the bean."
+        }
+      },
+      {
+        "titulo": "Capuchino Aurora",
+        "descripcion": "Espresso doble con leche texturizada y una capa de espuma cremosa.",
+        "detalle": "Nuestra receta de la casa: espresso doble, leche vaporizada y un toque de canela si lo prefieres.",
+        "url": "imagenes/capuchino.jpg",
+        "precio": 2.8,
+        "en": {
+          "titulo": "Aurora cappuccino",
+          "descripcion": "Double espresso with steamed milk and a creamy layer of foam.",
+          "detalle": "Our house recipe: double espresso, steamed milk and a touch of cinnamon if you like."
+        }
+      },
+      {
+        "titulo": "Croissant de mantequilla",
+        "descripcion": "Hojaldrado y dorado, horneado cada mañana en nuestro propio taller.",
+        "detalle": "Masa laminada con mantequilla, crujiente por fuera y suave por dentro. Sale del horno desde las 7:00 a. m.",
+        "url": "imagenes/croissant.jpg",
+        "precio": 2.0,
+        "en": {
+          "titulo": "Butter croissant",
+          "descripcion": "Flaky and golden, baked every morning in our own bakery.",
+          "detalle": "Butter-laminated dough, crisp outside and soft inside. Out of the oven from 7:00 a.m."
+        }
+      },
+      {
+        "titulo": "Tarta del día",
+        "descripcion": "Una receta distinta cada día, hecha con fruta fresca de temporada.",
+        "detalle": "Cada día horneamos una tarta distinta: manzana, fresa, limón o chocolate. Pregunta en el mostrador cuál toca hoy.",
+        "url": "imagenes/tarta.jpg",
+        "precio": 3.2,
+        "en": {
+          "titulo": "Cake of the day",
+          "descripcion": "A different recipe every day, made with fresh seasonal fruit.",
+          "detalle": "Every day we bake a different cake: apple, strawberry, lemon or chocolate. Ask at the counter which one it is today."
+        }
+      }
+    ];
+
+    // Textos de la interfaz que se generan junto con las tarjetas
+    const interfaz = {
+      "es": { "ver": "Ver detalles", "precio": "Precio:", "cerrar": "Cerrar" },
+      "en": { "ver": "View details", "precio": "Price:", "cerrar": "Close" }
+    };
+
+    function formatoPrecio(valor, idioma) {
+      const texto = valor.toFixed(2);
+      return "$" + (idioma === "es" ? texto.replace(".", ",") : texto);
+    }
+
+    // ============================================================
+    // 2. PINTADO: .map() recorre el arreglo y crea una tarjeta Bootstrap por registro.
+    //    La url de cada registro se coloca en el atributo src de su <img>.
+    // ============================================================
+    function pintar(idioma) {
+      const ui = interfaz[idioma];
+      const ingles = idioma === "en";
+
+      const tarjetas = productos.map(function (p, i) {
+        const titulo = ingles ? p.en.titulo : p.titulo;
+        const descripcion = ingles ? p.en.descripcion : p.descripcion;
+        return `
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100">
+            <img src="${p.url}" class="card-img-top" alt="${titulo}">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">${titulo}</h3>
+              <p class="card-text">${descripcion}</p>
+              <button type="button" class="btn btn-outline-light mt-auto" data-bs-toggle="modal" data-bs-target="#detalle${i}">${ui.ver}</button>
+            </div>
+          </div>
+        </div>`;
+      });
+
+      const modales = productos.map(function (p, i) {
+        const titulo = ingles ? p.en.titulo : p.titulo;
+        const detalle = ingles ? p.en.detalle : p.detalle;
+        return `
+        <div class="modal fade" id="detalle${i}" tabindex="-1" aria-labelledby="titulo${i}" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title fs-3" id="titulo${i}">${titulo}</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="${ui.cerrar}"></button>
+              </div>
+              <div class="modal-body">
+                <img src="${p.url}" class="img-fluid rounded-4 mb-3" alt="${titulo}">
+                <p>${detalle}</p>
+                <p class="mb-0"><strong>${ui.precio}</strong> <span class="precio">${formatoPrecio(p.precio, idioma)}</span></p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${ui.cerrar}</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      });
+
+      // 3. DOM: getElementById obtiene el contenedor e innerHTML inserta lo generado
+      document.getElementById("contenedor-tarjetas").innerHTML = tarjetas.join("");
+      document.getElementById("contenedor-modales").innerHTML = modales.join("");
+    }
+
+    // ============================================================
+    // 4. IDIOMA ES / EN: la página nace en español; los textos fijos se
+    //    traducen con este diccionario y las tarjetas se vuelven a pintar.
+    // ============================================================
+    const textosEn = {
+      "titulo": "Café Aurora | Specialty coffee & artisan bakery",
+      "cerrar_x": "Close",
+      "nav_x": "Open navigation menu",
+      "nav_1": "Home",
+      "nav_2": "Menu",
+      "nav_3": "About",
+      "nav_4": "Contact",
+      "reservar": "Book a table",
+      "logo_a": "Café Aurora logo",
+      "hero_e": "Specialty coffee · Artisan bakery",
+      "hero_s": "Wake up slowly.",
+      "hero_l": "Specialty coffee and artisan bakery to start your day right.",
+      "hero_b": "Reserve your table",
+      "hero_m": "See the menu",
+      "menu_t": "Our menu",
+      "menu_s": "Handmade, every morning.",
+      "nos_a": "Wooden table at Café Aurora with cappuccino, croissants and coffee beans",
+      "nos_t": "About us",
+      "nos_p": "We are a family-run café where every cup is prepared with care. We work with local growers and bake every day so you always find something freshly made.",
+      "f_1": "Monday to Saturday, 7:00 a.m. to 7:00 p.m.",
+      "f_2": "Main Ave., shop 12 · Fictional project for educational purposes",
+      "res_t": "Book a table",
+      "res_n": "Full name",
+      "res_c": "Email",
+      "res_f": "Date",
+      "res_p": "Guests",
+      "res_5": "5 or more",
+      "cancelar": "Cancel",
+      "confirmar": "Confirm booking"
+    };
+    const fijos = document.querySelectorAll("[data-i]");
+    const fijosAtributo = document.querySelectorAll("[data-ia]");
+    const tituloPagina = document.title;
+    fijos.forEach(function (e) { e._es = e.textContent; });
+    fijosAtributo.forEach(function (e) {
+      e._atributo = e.tagName === "IMG" ? "alt" : "aria-label";
+      e._es = e.getAttribute(e._atributo);
+    });
+
+    function cambiarIdioma(idioma) {
+      const ingles = idioma === "en";
+      fijos.forEach(function (e) { e.textContent = ingles ? textosEn[e.dataset.i] : e._es; });
+      fijosAtributo.forEach(function (e) { e.setAttribute(e._atributo, ingles ? textosEn[e.dataset.ia] : e._es); });
+      document.title = ingles ? textosEn.titulo : tituloPagina;
+      document.documentElement.lang = idioma;
+      document.querySelectorAll("[data-lang]").forEach(function (b) {
+        const activo = b.dataset.lang === idioma;
+        b.classList.toggle("active", activo);
+        b.setAttribute("aria-pressed", activo);
+      });
+      pintar(idioma);
+      try { localStorage.setItem("idioma", idioma); } catch (x) {}
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { cambiarIdioma(b.dataset.lang); });
+    });
+
+    // Al cargar la página se pintan las tarjetas (en español por defecto)
+    let guardado = null;
+    try { guardado = localStorage.getItem("idioma"); } catch (x) {}
+    cambiarIdioma(guardado === "en" ? "en" : "es");
+  </script>
+</body>
+</html>
